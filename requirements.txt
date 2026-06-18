@@ -1,0 +1,6 @@
+Flask>=3.0
+# Production WSGI server used when deploying (e.g. Render). Installs on
+# Windows too but is only run on the Linux host; locally use `python app.py`.
+gunicorn>=21.0
+# The database uses Python's built-in sqlite3 module -- no driver needed.
+# Password hashing uses Werkzeug, which ships with Flask.

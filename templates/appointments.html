@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Appointments &middot; MediCare{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Appointments</h1>
+        <p>{{ appointments|length }} appointment{{ '' if appointments|length == 1 else 's' }}</p>
+    </div>
+    <a href="{{ url_for('appointment_new') }}" class="btn">+ Book appointment</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Notes</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for a in appointments %}
+            <tr>
+                <td>#{{ a.id }}</td>
+                <td><strong>{{ a.patient_name or 'Unknown' }}</strong></td>
+                <td>{{ a.doctor_name or '—' }}</td>
+                <td>{{ a.date or '—' }}</td>
+                <td>{{ a.time or '—' }}</td>
+                <td>
+                    {% if a.status == 'Completed' %}<span class="badge badge-green">{{ a.status }}</span>
+                    {% elif a.status == 'Cancelled' %}<span class="badge badge-red">{{ a.status }}</span>
+                    {% else %}<span class="badge badge-blue">{{ a.status }}</span>{% endif %}
+                </td>
+                <td>{{ a.notes or '—' }}</td>
+                <td>
+                    <div class="row-actions">
+                        <a class="btn btn-ghost btn-sm" href="{{ url_for('appointment_edit', aid=a.id) }}">Edit</a>
+                        <form method="POST" action="{{ url_for('appointment_delete', aid=a.id) }}" onsubmit="return confirm('Cancel this appointment?');">
+                            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8" class="empty">No appointments yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

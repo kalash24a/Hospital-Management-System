@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Billing &middot; MediCare{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Billing</h1>
+        <p>{{ bills|length }} bill{{ '' if bills|length == 1 else 's' }}</p>
+    </div>
+    <a href="{{ url_for('bill_new') }}" class="btn">+ New bill</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Patient</th><th>Amount</th><th>Status</th><th>Created</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for b in bills %}
+            <tr>
+                <td>#{{ b.id }}</td>
+                <td><strong>{{ b.patient_name or 'Unknown' }}</strong></td>
+                <td>&#8377;{{ '{:,}'.format(b.amount or 0) }}</td>
+                <td>
+                    {% if b.status == 'Paid' %}<span class="badge badge-green">Paid</span>
+                    {% else %}<span class="badge badge-amber">Pending</span>{% endif %}
+                </td>
+                <td>{{ b.created_at or '—' }}</td>
+                <td>
+                    <div class="row-actions">
+                        {% if b.status != 'Paid' %}
+                        <form method="POST" action="{{ url_for('bill_pay', bid=b.id) }}">
+                            <button class="btn btn-sm" type="submit">Mark paid</button>
+                        </form>
+                        {% endif %}
+                        <form method="POST" action="{{ url_for('bill_delete', bid=b.id) }}" onsubmit="return confirm('Delete this bill?');">
+                            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6" class="empty">No bills yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

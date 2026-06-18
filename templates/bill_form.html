@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}New bill &middot; MediCare{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>New bill</h1>
+        <p>Create a bill for a patient</p>
+    </div>
+</div>
+
+<form class="form-card" method="POST">
+    <div class="form-grid">
+        <div class="field full">
+            <label for="patient_id">Patient</label>
+            <select id="patient_id" name="patient_id" required>
+                <option value="">— Select patient —</option>
+                {% for p in patients %}
+                    <option value="{{ p.id }}">#{{ p.id }} — {{ p.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label for="amount">Amount (&#8377;)</label>
+            <input id="amount" type="number" name="amount" min="0" value="0" required>
+        </div>
+        <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button class="btn" type="submit">Create bill</button>
+        <a class="btn btn-ghost" href="{{ url_for('billing') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

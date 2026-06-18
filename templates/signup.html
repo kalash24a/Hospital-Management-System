@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sign up &middot; MediCare{% endblock %}
+{% block public %}
+<form class="auth-card" method="POST">
+    <div class="brand">
+        <span class="brand-mark">+</span>
+        <span class="brand-name">MediCare</span>
+    </div>
+    <h1>Create account</h1>
+    <p class="muted">Set up a new staff login</p>
+    <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" autofocus required>
+    </div>
+    <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" minlength="4" required>
+    </div>
+    <button class="btn" type="submit">Create account</button>
+    <p class="auth-alt">Already have one? <a href="{{ url_for('login') }}">Log in</a></p>
+</form>
+{% endblock %}

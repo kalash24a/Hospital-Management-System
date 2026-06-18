@@ -1,0 +1,14 @@
+# Database file (generated at runtime)
+hospital.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Editor
+.vscode/
+.idea/
+.DS_Store

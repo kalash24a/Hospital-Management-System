@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Doctors &middot; MediCare{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Doctors</h1>
+        <p>{{ doctors|length }} doctor{{ '' if doctors|length == 1 else 's' }}</p>
+    </div>
+    <a href="{{ url_for('doctor_new') }}" class="btn">+ New doctor</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Specialization</th><th>Age</th><th>Contact</th><th>Fees</th><th>Salary</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for d in doctors %}
+            <tr>
+                <td>#{{ d.id }}</td>
+                <td><strong>{{ d.name }}</strong></td>
+                <td>{{ d.specialization or '—' }}</td>
+                <td>{{ d.age if d.age is not none else '—' }}</td>
+                <td>{{ d.contact or '—' }}</td>
+                <td>&#8377;{{ '{:,}'.format(d.fees or 0) }}</td>
+                <td>&#8377;{{ '{:,}'.format(d.salary or 0) }}</td>
+                <td>
+                    <div class="row-actions">
+                        <a class="btn btn-ghost btn-sm" href="{{ url_for('doctor_edit', did=d.id) }}">Edit</a>
+                        <form method="POST" action="{{ url_for('doctor_delete', did=d.id) }}" onsubmit="return confirm('Delete this doctor?');">
+                            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8" class="empty">No doctors yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

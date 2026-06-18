@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if patient else 'New' }} patient &middot; MediCare{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>{{ 'Edit patient' if patient else 'New patient' }}</h1>
+        <p>{{ 'Update patient record' if patient else 'Add a patient to the system' }}</p>
+    </div>
+</div>
+
+<form class="form-card" method="POST">
+    <div class="form-grid">
+        <div class="field full">
+            <label for="name">Full name</label>
+            <input id="name" type="text" name="name" value="{{ patient.name if patient else '' }}" required>
+        </div>
+        <div class="field">
+            <label for="age">Age</label>
+            <input id="age" type="number" name="age" min="0" value="{{ patient.age if patient and patient.age is not none else '' }}">
+        </div>
+        <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+                {% set g = patient.gender if patient else '' %}
+                <option value="" {{ 'selected' if not g }}>—</option>
+                <option value="Male" {{ 'selected' if g == 'Male' }}>Male</option>
+                <option value="Female" {{ 'selected' if g == 'Female' }}>Female</option>
+                <option value="Other" {{ 'selected' if g == 'Other' }}>Other</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="contact">Contact</label>
+            <input id="contact" type="text" name="contact" value="{{ patient.contact if patient else '' }}">
+        </div>
+        <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                {% set s = patient.status if patient else 'Admitted' %}
+                <option value="Admitted" {{ 'selected' if s == 'Admitted' }}>Admitted</option>
+                <option value="Outpatient" {{ 'selected' if s == 'Outpatient' }}>Outpatient</option>
+                <option value="Discharged" {{ 'selected' if s == 'Discharged' }}>Discharged</option>
+            </select>
+        </div>
+        <div class="field full">
+            <label for="address">Address</label>
+            <input id="address" type="text" name="address" value="{{ patient.address if patient else '' }}">
+        </div>
+        <div class="field full">
+            <label for="doctor_id">Assigned doctor</label>
+            <select id="doctor_id" name="doctor_id">
+                <option value="">— None —</option>
+                {% for d in doctors %}
+                    <option value="{{ d.id }}" {{ 'selected' if patient and patient.doctor_id == d.id }}>{{ d.name }}{% if d.specialization %} ({{ d.specialization }}){% endif %}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button class="btn" type="submit">{{ 'Save changes' if patient else 'Add patient' }}</button>
+        <a class="btn btn-ghost" href="{{ url_for('patients') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

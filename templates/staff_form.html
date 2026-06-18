@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if member else 'New' }} staff &middot; MediCare{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>{{ 'Edit staff member' if member else 'New staff member' }}</h1>
+        <p>{{ 'Update staff record' if member else 'Add a nurse or support worker' }}</p>
+    </div>
+</div>
+
+<form class="form-card" method="POST">
+    <div class="form-grid">
+        <div class="field full">
+            <label for="name">Full name</label>
+            <input id="name" type="text" name="name" value="{{ member.name if member else '' }}" required>
+        </div>
+        <div class="field">
+            <label for="role">Role</label>
+            <select id="role" name="role">
+                {% set r = member.role if member else 'Nurse' %}
+                <option value="Nurse" {{ 'selected' if r == 'Nurse' }}>Nurse</option>
+                <option value="Ward Boy" {{ 'selected' if r == 'Ward Boy' }}>Ward Boy</option>
+                <option value="Receptionist" {{ 'selected' if r == 'Receptionist' }}>Receptionist</option>
+                <option value="Lab Technician" {{ 'selected' if r == 'Lab Technician' }}>Lab Technician</option>
+                <option value="Cleaner" {{ 'selected' if r == 'Cleaner' }}>Cleaner</option>
+                <option value="Other" {{ 'selected' if r == 'Other' }}>Other</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="age">Age</label>
+            <input id="age" type="number" name="age" min="0" value="{{ member.age if member and member.age is not none else '' }}">
+        </div>
+        <div class="field">
+            <label for="contact">Contact</label>
+            <input id="contact" type="text" name="contact" value="{{ member.contact if member else '' }}">
+        </div>
+        <div class="field">
+            <label for="salary">Monthly salary (&#8377;)</label>
+            <input id="salary" type="number" name="salary" min="0" value="{{ member.salary if member else 0 }}">
+        </div>
+    </div>
+    <div class="form-actions">
+        <button class="btn" type="submit">{{ 'Save changes' if member else 'Add staff' }}</button>
+        <a class="btn btn-ghost" href="{{ url_for('staff') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

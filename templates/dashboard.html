@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Dashboard &middot; MediCare{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Overview of hospital activity</p>
+    </div>
+    <a href="{{ url_for('patient_new') }}" class="btn">+ New patient</a>
+</div>
+
+<div class="stat-grid">
+    <div class="stat">
+        <div class="label">Patients</div>
+        <div class="value">{{ stats.patients }}</div>
+        <div class="sub">{{ stats.admitted }} currently admitted</div>
+    </div>
+    <div class="stat">
+        <div class="label">Doctors</div>
+        <div class="value">{{ stats.doctors }}</div>
+        <div class="sub">{{ stats.staff }} support staff</div>
+    </div>
+    <div class="stat">
+        <div class="label">Appointments</div>
+        <div class="value">{{ stats.appointments }}</div>
+        <div class="sub">total booked</div>
+    </div>
+    <div class="stat">
+        <div class="label">Revenue collected</div>
+        <div class="value money">&#8377;{{ '{:,}'.format(stats.revenue) }}</div>
+        <div class="sub">&#8377;{{ '{:,}'.format(stats.outstanding) }} outstanding &middot; {{ stats.pending_bills }} pending</div>
+    </div>
+</div>
+
+<div class="cols">
+    <div class="panel">
+        <div class="panel-head">
+            Recent patients
+            <a href="{{ url_for('patients') }}">View all</a>
+        </div>
+        <div class="panel-body">
+            <table>
+                <tbody>
+                {% for p in patients %}
+                    <tr>
+                        <td><strong>{{ p.name }}</strong><br>
+                            <span style="color:var(--muted);font-size:12px;">#{{ p.id }} &middot; {{ p.doctor_name or 'No doctor' }}</span></td>
+                        <td style="text-align:right;">
+                            {% if p.status == 'Admitted' %}<span class="badge badge-green">Admitted</span>
+                            {% else %}<span class="badge badge-gray">{{ p.status }}</span>{% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td class="empty">No patients yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-head">
+            Recent appointments
+            <a href="{{ url_for('appointments') }}">View all</a>
+        </div>
+        <div class="panel-body">
+            <table>
+                <tbody>
+                {% for a in appointments %}
+                    <tr>
+                        <td><strong>{{ a.patient_name or 'Unknown' }}</strong><br>
+                            <span style="color:var(--muted);font-size:12px;">{{ a.doctor_name or 'No doctor' }} &middot; {{ a.date }} {{ a.time }}</span></td>
+                        <td style="text-align:right;">
+                            {% if a.status == 'Completed' %}<span class="badge badge-green">{{ a.status }}</span>
+                            {% elif a.status == 'Cancelled' %}<span class="badge badge-red">{{ a.status }}</span>
+                            {% else %}<span class="badge badge-blue">{{ a.status }}</span>{% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td class="empty">No appointments yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

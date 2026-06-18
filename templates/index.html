@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}MediCare HMS{% endblock %}
+{% block public %}
+<div class="landing">
+    <div class="brand" style="justify-content:center;">
+        <span class="brand-mark">+</span>
+        <span class="brand-name" style="color:var(--ink);font-size:24px;">MediCare</span>
+    </div>
+    <h1>Hospital Management System</h1>
+    <p>Manage patients, doctors, appointments, billing and staff &mdash; all in one place.</p>
+    <a href="{{ url_for('login') }}" class="btn">Log in</a>
+    <a href="{{ url_for('signup') }}" class="btn btn-ghost">Create account</a>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if doctor else 'New' }} doctor &middot; MediCare{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>{{ 'Edit doctor' if doctor else 'New doctor' }}</h1>
+        <p>{{ 'Update doctor record' if doctor else 'Add a doctor to the system' }}</p>
+    </div>
+</div>
+
+<form class="form-card" method="POST">
+    <div class="form-grid">
+        <div class="field full">
+            <label for="name">Full name</label>
+            <input id="name" type="text" name="name" value="{{ doctor.name if doctor else '' }}" required>
+        </div>
+        <div class="field">
+            <label for="specialization">Specialization</label>
+            <input id="specialization" type="text" name="specialization" value="{{ doctor.specialization if doctor else '' }}">
+        </div>
+        <div class="field">
+            <label for="age">Age</label>
+            <input id="age" type="number" name="age" min="0" value="{{ doctor.age if doctor and doctor.age is not none else '' }}">
+        </div>
+        <div class="field">
+            <label for="contact">Contact</label>
+            <input id="contact" type="text" name="contact" value="{{ doctor.contact if doctor else '' }}">
+        </div>
+        <div class="field">
+            <label for="fees">Consultation fees (&#8377;)</label>
+            <input id="fees" type="number" name="fees" min="0" value="{{ doctor.fees if doctor else 0 }}">
+        </div>
+        <div class="field">
+            <label for="salary">Monthly salary (&#8377;)</label>
+            <input id="salary" type="number" name="salary" min="0" value="{{ doctor.salary if doctor else 0 }}">
+        </div>
+    </div>
+    <div class="form-actions">
+        <button class="btn" type="submit">{{ 'Save changes' if doctor else 'Add doctor' }}</button>
+        <a class="btn btn-ghost" href="{{ url_for('doctors') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

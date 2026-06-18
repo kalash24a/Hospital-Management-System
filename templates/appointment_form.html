@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if appointment else 'New' }} appointment &middot; MediCare{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>{{ 'Edit appointment' if appointment else 'Book appointment' }}</h1>
+        <p>{{ 'Update appointment details' if appointment else 'Schedule a new appointment' }}</p>
+    </div>
+</div>
+
+<form class="form-card" method="POST">
+    <div class="form-grid">
+        <div class="field full">
+            <label for="patient_id">Patient</label>
+            <select id="patient_id" name="patient_id" required>
+                <option value="">— Select patient —</option>
+                {% for p in patients %}
+                    <option value="{{ p.id }}" {{ 'selected' if appointment and appointment.patient_id == p.id }}>#{{ p.id }} — {{ p.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field full">
+            <label for="doctor_id">Doctor</label>
+            <select id="doctor_id" name="doctor_id">
+                <option value="">— Select doctor —</option>
+                {% for d in doctors %}
+                    <option value="{{ d.id }}" {{ 'selected' if appointment and appointment.doctor_id == d.id }}>{{ d.name }}{% if d.specialization %} ({{ d.specialization }}){% endif %}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label for="date">Date</label>
+            <input id="date" type="date" name="date" value="{{ appointment.date if appointment else '' }}">
+        </div>
+        <div class="field">
+            <label for="time">Time</label>
+            <input id="time" type="time" name="time" value="{{ appointment.time if appointment else '' }}">
+        </div>
+        <div class="field full">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                {% set s = appointment.status if appointment else 'Scheduled' %}
+                <option value="Scheduled" {{ 'selected' if s == 'Scheduled' }}>Scheduled</option>
+                <option value="Completed" {{ 'selected' if s == 'Completed' }}>Completed</option>
+                <option value="Cancelled" {{ 'selected' if s == 'Cancelled' }}>Cancelled</option>
+            </select>
+        </div>
+        <div class="field full">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3">{{ appointment.notes if appointment else '' }}</textarea>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button class="btn" type="submit">{{ 'Save changes' if appointment else 'Book appointment' }}</button>
+        <a class="btn btn-ghost" href="{{ url_for('appointments') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

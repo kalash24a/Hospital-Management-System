@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MediCare HMS{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if current_user %}
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">+</span>
+            <span class="brand-name">MediCare</span>
+        </div>
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="{{ 'active' if active == 'dashboard' }}">Dashboard</a>
+            <a href="{{ url_for('patients') }}" class="{{ 'active' if active in ['patients','patient_new','patient_edit'] }}">Patients</a>
+            <a href="{{ url_for('doctors') }}" class="{{ 'active' if active in ['doctors','doctor_new','doctor_edit'] }}">Doctors</a>
+            <a href="{{ url_for('appointments') }}" class="{{ 'active' if active in ['appointments','appointment_new','appointment_edit'] }}">Appointments</a>
+            <a href="{{ url_for('billing') }}" class="{{ 'active' if active in ['billing','bill_new'] }}">Billing</a>
+            <a href="{{ url_for('staff') }}" class="{{ 'active' if active in ['staff','staff_new','staff_edit'] }}">Staff</a>
+        </nav>
+        <div class="sidebar-foot">
+            <span class="who">{{ current_user }}</span>
+            <a href="{{ url_for('logout') }}" class="logout">Log out</a>
+        </div>
+    </aside>
+    <main class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flashes">
+                {% for cat, msg in messages %}
+                    <div class="flash flash-{{ cat }}">{{ msg }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+{% else %}
+    <div class="public">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flashes">
+                {% for cat, msg in messages %}
+                    <div class="flash flash-{{ cat }}">{{ msg }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block public %}{% endblock %}
+    </div>
+{% endif %}
+</body>
+</html>

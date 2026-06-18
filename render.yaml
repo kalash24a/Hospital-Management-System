@@ -1,0 +1,16 @@
+# Render deployment blueprint.
+# In Render: New + > Blueprint > connect this repo, and it reads this file.
+services:
+  - type: web
+    name: hospital-management-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: HMS_SECRET_KEY
+        generateValue: true     # Render generates a stable secret for you
+      - key: HMS_SEED_DEMO
+        value: "1"              # seed sample data on first boot (set "0" to disable)
+      - key: PYTHON_VERSION
+        value: "3.12.4"
